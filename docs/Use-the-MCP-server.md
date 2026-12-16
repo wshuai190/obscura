@@ -179,6 +179,14 @@ to the Keenable search API (`api.keenable.ai`) through the configured proxy.
 No account is needed. The public endpoint is rate limited per IP; set
 `KEENABLE_API_KEY` to raise the limit.
 
+`web_search` also accepts an optional `objective`: two or three sentences of
+public task context (up to 1,000 characters) that Keenable uses to rank
+results. Each search sends a random per-server session id in the
+`X-Keenable-Session-Id` header so one session's searches can be grouped. Set
+`OBSCURA_WEB_SEARCH_CONTEXT=off` to send neither, and to drop `objective`
+from the tool's schema. Obscura does not know which model the client runs, so
+it sends no model id.
+
 ```json
 {
   "mcpServers": {
